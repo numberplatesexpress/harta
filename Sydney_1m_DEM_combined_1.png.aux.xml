@@ -1,0 +1,53 @@
+var wms_layers = [];
+
+
+        var lyr_OpenStreetMap_0 = new ol.layer.Tile({
+            'title': 'OpenStreetMap',
+            'opacity': 1.000000,
+            
+            
+            source: new ol.source.XYZ({
+            attributions: ' ',
+                url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png'
+            })
+        });
+var lyr_Sydney_1m_DEM_combined_1 = new ol.layer.Image({
+        opacity: 1,
+        
+    title: 'Sydney_1m_DEM_combined<br />\
+    <img src="styles/legend/Sydney_1m_DEM_combined_1_0.png" /> -14.594<br />\
+    <img src="styles/legend/Sydney_1m_DEM_combined_1_1.png" /> 67.614<br />' ,
+        
+        
+        source: new ol.source.ImageStatic({
+            url: "./layers/Sydney_1m_DEM_combined_1.png",
+            attributions: ' ',
+            projection: 'EPSG:3857',
+            alwaysInRange: true,
+            imageExtent: [16829630.118334, -4014796.762090, 16834568.116326, -4007460.869077]
+        })
+    });
+var format_SydneyCBD_2 = new ol.format.GeoJSON();
+var features_SydneyCBD_2 = format_SydneyCBD_2.readFeatures(json_SydneyCBD_2, 
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
+var jsonSource_SydneyCBD_2 = new ol.source.Vector({
+    attributions: ' ',
+});
+jsonSource_SydneyCBD_2.addFeatures(features_SydneyCBD_2);
+var lyr_SydneyCBD_2 = new ol.layer.Vector({
+                declutter: false,
+                source:jsonSource_SydneyCBD_2, 
+                style: style_SydneyCBD_2,
+                popuplayertitle: 'SydneyCBD',
+                interactive: true,
+                title: '<img src="styles/legend/SydneyCBD_2.png" /> SydneyCBD'
+            });
+
+lyr_OpenStreetMap_0.setVisible(true);lyr_Sydney_1m_DEM_combined_1.setVisible(true);lyr_SydneyCBD_2.setVisible(true);
+var layersList = [lyr_OpenStreetMap_0,lyr_Sydney_1m_DEM_combined_1,lyr_SydneyCBD_2];
+lyr_SydneyCBD_2.set('fieldAliases', {'id': 'id', '@id': '@id', 'addr:housename': 'addr:housename', 'addr:housenumber': 'addr:housenumber', 'addr:postcode': 'addr:postcode', 'addr:state': 'addr:state', 'addr:street': 'addr:street', 'addr:suburb': 'addr:suburb', 'alt_addr:housenumber': 'alt_addr:housenumber', 'alt_addr:street': 'alt_addr:street', 'alt_name': 'alt_name', 'amenity': 'amenity', 'building:levels': 'building:levels', 'building:levels:underground': 'building:levels:underground', 'building:use': 'building:use', 'height': 'height', 'leisure': 'leisure', 'finalHeight': 'finalHeight', });
+lyr_SydneyCBD_2.set('fieldImages', {'id': '', '@id': '', 'addr:housename': '', 'addr:housenumber': '', 'addr:postcode': '', 'addr:state': '', 'addr:street': '', 'addr:suburb': '', 'alt_addr:housenumber': '', 'alt_addr:street': '', 'alt_name': '', 'amenity': '', 'building:levels': '', 'building:levels:underground': '', 'building:use': '', 'height': '', 'leisure': '', 'finalHeight': '', });
+lyr_SydneyCBD_2.set('fieldLabels', {'id': 'no label', '@id': 'no label', 'addr:housename': 'no label', 'addr:housenumber': 'no label', 'addr:postcode': 'no label', 'addr:state': 'no label', 'addr:street': 'no label', 'addr:suburb': 'no label', 'alt_addr:housenumber': 'no label', 'alt_addr:street': 'no label', 'alt_name': 'no label', 'amenity': 'no label', 'building:levels': 'no label', 'building:levels:underground': 'no label', 'building:use': 'no label', 'height': 'no label', 'leisure': 'no label', 'finalHeight': 'no label', });
+lyr_SydneyCBD_2.on('precompose', function(evt) {
+    evt.context.globalCompositeOperation = 'normal';
+});
